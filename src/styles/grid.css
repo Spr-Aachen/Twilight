@@ -10,7 +10,7 @@
 
 
 /* 手机端无侧边栏布局优化 */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) { /* 上限必须略小于 Tailwind 的 md 断点，否则在断点处同时命中移动端单列规则与平板网格规则，导致侧边栏与主内容重叠 */
     .mobile-no-sidebar {
         display: block !important;
         width: 100% !important;
