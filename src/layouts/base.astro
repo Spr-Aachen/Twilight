@@ -1,6 +1,4 @@
 ---
-import "katex/dist/katex.css";
-
 import { siteConfig, profileConfig, musicPlayerConfig, pioConfig } from "@/config";
 import { getAnalyticsConfig } from "@utils/analytics";
 import type { Favicon } from "@/types/config";
@@ -43,6 +41,8 @@ import LoadingOverlay from "@components/loadingOverlay.astro";
 import ConfigCarrier from "@components/configCarrier.astro";
 import MusicPlayer from "@components/musicPlayer.svelte";
 import Pio from "@components/pio.svelte";
+import "@styles/variables.styl";
+import "@styles/main.css";
 import "@styles/navbar.css";
 import "@styles/banner.css";
 import "@styles/fancybox.css";

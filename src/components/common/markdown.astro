@@ -1,6 +1,12 @@
 ---
 // 只加载基础的等宽字体，减少加载时间
 import "@fontsource-variable/jetbrains-mono";
+// Markdown 正文样式
+import "@styles/markdown-extend.styl";
+import "@styles/expressive-code.css";
+import "@styles/markdown.css";
+// 数学公式样式只随 Markdown 渲染加载
+import "katex/dist/katex.css";
 
 
 interface Props {

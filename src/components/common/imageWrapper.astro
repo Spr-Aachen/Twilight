@@ -34,9 +34,12 @@ const isPublic = src.startsWith("/");
 // biome-ignore lint/suspicious/noImplicitAnyLet: <check later>
 let img;
 if (isLocal) {
-    const files = import.meta.glob<ImageMetadata>("../../**", {
-        import: "default",
-    });
+    const files = import.meta.glob<ImageMetadata>(
+        "../../**/*.{avif,gif,jpeg,jpg,png,svg,webp,AVIF,GIF,JPEG,JPG,PNG,SVG,WEBP}", // 若用 `../../**` 会把所有页面与组件的模块也纳入
+        {
+            import: "default",
+        },
+    );
     let normalizedPath = path
         .normalize(path.join("../../", basePath, src))
         .replace(/\\/g, "/");
