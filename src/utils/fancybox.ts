@@ -1,5 +1,32 @@
+import fancyboxCssUrl from "@fancyapps/ui/dist/fancybox/fancybox.css?url"; // 用 ?url 取样式地址作为静态资源
+
+
 let fancyboxSelectors: string[] = [];
 let Fancybox: any;
+let fancyboxCssPromise: Promise<void> | null = null;
+
+// Fancybox 库样式按需注入
+function loadFancyboxCss(url: string) {
+    if (document.head.querySelector("link[data-fancybox-css]")) return Promise.resolve();
+    if (!fancyboxCssPromise) {
+        fancyboxCssPromise = new Promise<void>((resolve) => {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = url;
+            link.dataset.fancyboxCss = "";
+            link.onload = () => {
+                fancyboxCssPromise = null;
+                resolve();
+            };
+            link.onerror = () => { // 样式加载失败也不该挡住灯箱 JS
+                fancyboxCssPromise = null;
+                resolve();
+            };
+            document.head.appendChild(link);
+        });
+    }
+    return fancyboxCssPromise;
+}
 
 // 图片灯箱按需加载
 export async function initFancybox() {
@@ -20,8 +47,9 @@ export async function initFancybox() {
     if (!Fancybox) {
         const mod = await import("@fancyapps/ui");
         Fancybox = mod.Fancybox;
-        await import("@fancyapps/ui/dist/fancybox/fancybox.css");
     }
+    // Swup 导航后样式可能已被移出 <head>，这里按需补回（已存在时是空操作）
+    await loadFancyboxCss(fancyboxCssUrl);
     if (fancyboxSelectors.length > 0) {
         return; // 已经初始化，直接返回
     }
