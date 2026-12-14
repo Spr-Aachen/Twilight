@@ -360,6 +360,11 @@ import { setupParticleEffects } from "@/utils/particle";
 // 揭开流程里等待 CSS 过渡的兜底超时
 const TRANSITION_FALLBACK_MS = TRANSITION_DURATION_SLOWER * 2;
 
+// 解密内容插入后重新绑定灯箱
+const handleContentDecrypted = () => {
+    initFancybox();
+};
+
 
 // 初始化Swup
 const setup = () => {
@@ -495,6 +500,7 @@ const setup = () => {
         initFancybox();
     });
     initFancybox();
+    window.addEventListener('content-decrypted', handleContentDecrypted);
     window.swup.hooks.on("content:replace", () => {
             cleanupFancybox();
         },
