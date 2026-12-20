@@ -4,6 +4,8 @@ const { execSync } = require('child_process');
 const { existsSync } = require('fs');
 const { join } = require('path');
 
+const { findSerializedSecrets } = require('./check-secret-leak.cjs');
+
 // Detect the platform
 function detectPlatform() {
     // Check environment variables
@@ -67,6 +69,17 @@ function main() {
             console.error(`❌ Output directory does not exist: ${outputDir}`);
             process.exit(1);
         }
+
+        // Fail before indexing if a secret was serialized into client props
+        console.log('🔒 Checking for secrets leaked into client props...');
+        const leaks = findSerializedSecrets(outputDir);
+        if (leaks.length > 0) {
+            console.error(`❌ Found ${leaks.length} secret(s) serialized into client props:`);
+            leaks.forEach((leak) => console.error(`   ${leak}`));
+            console.error('   Only whitelist-safe fields may be passed to hydrated components (see getSortedPostsList).');
+            process.exit(1);
+        }
+        console.log('🔒 No secrets found in client props.');
 
         // Run Pagefind
         console.log(`🔍 Running Pagefind search index generation...`);
