@@ -3,7 +3,7 @@ import { getCategoryList, getSortedPostsList, getTagList } from "@utils/post";
 import StatsCharts from "./statistics.svelte";
 
 
-const posts = await getSortedPostsList();
+const publishedDates = (await getSortedPostsList()).map((post) => post.data.published); // The charts only need publication dates
 const categories = await getCategoryList();
 const tags = await getTagList();
 
@@ -16,4 +16,4 @@ interface Props {
 const { class: className, style, side } = Astro.props;
 ---
 
-<StatsCharts client:visible {posts} {categories} {tags} class={className} style={style} {side} />
+<StatsCharts client:visible {publishedDates} {categories} {tags} class={className} style={style} {side} />

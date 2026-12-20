@@ -86,17 +86,33 @@ export async function getSortedPosts() {
 
     return sorted;
 }
+
+export type PostListData = {
+    title: string;
+    published: Date | string; // Date at build time, ISO string after hydration.
+    category: string | string[] | null;
+    tags: string[];
+    routeName?: string;
+};
+
 export type PostForList = {
     id: string;
-    data: ResolvedPost["data"];
+    data: PostListData;
 };
+
 export async function getSortedPostsList(): Promise<PostForList[]> {
     const sortedFullPosts = await getRawSortedPosts();
 
-    // delete post.body
-    const sortedPostsList = sortedFullPosts.map((post) => ({
-        id: post.id,
-        data: post.data,
+    // Whitelist fields: `post.body` and sensitive frontmatter
+    const sortedPostsList = sortedFullPosts.map(({ id, data }) => ({
+        id,
+        data: {
+            title: data.title,
+            published: data.published,
+            category: data.category,
+            tags: data.tags,
+            routeName: data.routeName,
+        },
     }));
 
     return sortedPostsList;

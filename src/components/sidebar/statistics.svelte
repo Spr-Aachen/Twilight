@@ -15,14 +15,14 @@
 
 
     let {
-        posts = [],
+        publishedDates = [],
         categories = [],
         tags = [],
         class: className = "",
         style = "",
         side = "default",
     }: {
-        posts?: any[],
+        publishedDates?: (Date | string)[],
         categories?: any[],
         tags?: any[],
         class?: string,
@@ -157,8 +157,8 @@
 
         if (timeScale === 'year') {
             // Show from the oldest post's year to current year, at least 5 years
-            const oldestYear = posts.length > 0
-                ? Math.min(...posts.map(p => dayjs(p.data.published).year()))
+            const oldestYear = publishedDates.length > 0
+                ? Math.min(...publishedDates.map(d => dayjs(d).year()))
                 : now.year();
             const currentYear = now.year();
             const startYear = Math.min(oldestYear, currentYear - 4);
@@ -166,7 +166,7 @@
             for (let year = startYear; year <= currentYear; year++) {
                 const yearStr = year.toString();
                 xAxisData.push(yearStr);
-                const count = posts.filter(p => dayjs(p.data.published).year() === year).length;
+                const count = publishedDates.filter(d => dayjs(d).year() === year).length;
                 data.push(count);
             }
         } else if (timeScale === 'month') {
@@ -175,7 +175,7 @@
                 const month = now.subtract(i, 'month');
                 const monthStr = month.format('YYYY-MM');
                 xAxisData.push(month.format('MMM'));
-                const count = posts.filter(p => dayjs(p.data.published).format('YYYY-MM') === monthStr).length;
+                const count = publishedDates.filter(d => dayjs(d).format('YYYY-MM') === monthStr).length;
                 data.push(count);
             }
         } else {
@@ -184,7 +184,7 @@
                 const day = now.subtract(i, 'day');
                 const dayStr = day.format('YYYY-MM-DD');
                 xAxisData.push(day.format('DD'));
-                const count = posts.filter(p => dayjs(p.data.published).format('YYYY-MM-DD') === dayStr).length;
+                const count = publishedDates.filter(d => dayjs(d).format('YYYY-MM-DD') === dayStr).length;
                 data.push(count);
             }
         }

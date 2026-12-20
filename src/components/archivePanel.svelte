@@ -1,6 +1,7 @@
 <script lang="ts">
 import { onMount } from "svelte";
 
+import type { PostForList } from "@utils/post";
 import { getPostUrl } from "@utils/url";
 import { getCategoryPathLabel, getCategoryPathParts } from "@utils/category";
 import { parseTags } from "@utils/tag";
@@ -8,24 +9,13 @@ import { i18n } from "@i18n/translation";
 import I18nKey from "@i18n/i18nKey";
 
 
-interface Post {
-    id: string;
-    data: {
-        title: string;
-        tags: string[];
-        category?: string | string[] | null;
-        published: Date | string;
-        routeName?: string;
-    };
-}
-
 interface Group {
     year: number;
-    posts: Post[];
+    posts: PostForList[];
 }
 
 interface Props {
-    sortedPosts?: Post[];
+    sortedPosts?: PostForList[];
 }
 
 let { sortedPosts = [] }: Props = $props();
@@ -107,7 +97,7 @@ let groups = $derived.by(() => {
             acc[year].push(post);
             return acc;
         },
-        {} as Record<number, Post[]>,
+        {} as Record<number, PostForList[]>,
     );
 
     const groupedPostsArray = Object.keys(grouped).map((yearStr) => ({
