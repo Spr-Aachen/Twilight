@@ -127,7 +127,7 @@ export async function GET({
         day: "numeric",
     });
 
-    const description = post.data.description;
+    const description = post.data.encrypted ? "" : post.data.description;
 
     const template = {
         type: "div",

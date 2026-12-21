@@ -35,6 +35,7 @@ const {
 } = entry.data;
 
 const hasCover = cover !== undefined && cover !== null && cover !== "";
+const isEncrypted = Boolean(entry.data.encrypted);
 
 const coverSide = postConfig.card.cover.side;
 const isCoverOnRight = coverSide === "right";
@@ -70,19 +71,24 @@ const defaultCoverGradient = "linear-gradient(135deg, color-mix(in oklch, oklch(
         <!-- metadata -->
         <PostMetadata published={published!} updated={updated} tags={tags} category={category || undefined} hideTagsForMobile={true} hideUpdateDate={true} postUrl={url} className="mb-4"></PostMetadata>
         <!-- description -->
-        <div class:list={["transition text-75 mb-3.5 pr-4", {"line-clamp-2 @min-[768px]:line-clamp-1": !description}]}>
-            { description || remarkPluginFrontmatter.excerpt }
+        <div class:list={["transition text-75 mb-3.5 pr-4", {"line-clamp-2 @min-[768px]:line-clamp-1": isEncrypted || !description}]}>
+            { isEncrypted
+                ? i18n(I18nKey.passwordProtectedDescription)
+                : (description || remarkPluginFrontmatter.excerpt)
+            }
         </div>
         <!-- word count and read time  -->
-        <div class="text-sm text-black/30 dark:text-white/30 flex gap-4 transition">
-            <div>
-                {remarkPluginFrontmatter.words} {" " + i18n(remarkPluginFrontmatter.words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}
+        {!isEncrypted && (
+            <div class="text-sm text-black/30 dark:text-white/30 flex gap-4 transition">
+                <div>
+                    {remarkPluginFrontmatter.words} {" " + i18n(remarkPluginFrontmatter.words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}
+                </div>
+                <div>|</div>
+                <div>
+                    {remarkPluginFrontmatter.minutes} {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
+                </div>
             </div>
-            <div>|</div>
-            <div>
-                {remarkPluginFrontmatter.minutes} {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
-            </div>
-        </div>
+        )}
     </div>
 
     {renderCoverArea && (
@@ -123,7 +129,7 @@ const defaultCoverGradient = "linear-gradient(135deg, color-mix(in oklch, oklch(
                                     </span>
                                 )}
                             </div>
-                            {remarkPluginFrontmatter.excerpt && (
+                            {!isEncrypted && remarkPluginFrontmatter.excerpt && (
                                 <p class="text-white/63 text-sm leading-relaxed line-clamp-3">
                                     {remarkPluginFrontmatter.excerpt}
                                 </p>
