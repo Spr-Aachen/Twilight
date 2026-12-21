@@ -30,17 +30,12 @@ export async function getStaticPaths() {
     }[] = [];
 
     for (const entry of blogEntries) {
-        // 将 id 转换为 slug（移除扩展名）以匹配路由参数
         const slug = removeFileExtension(entry.id);
-        // 为每篇文章创建默认的 slug 路径
         paths.push({
             params: { slug },
             props: { entry },
         });
-        // 如果文章有自定义固定链接，也创建对应的路径
         if (entry.data.routeName) {
-            // 移除开头的斜杠和结尾的斜杠
-            // 同时移除可能的 "posts/" 前缀，避免重复
             let routeName = entry.data.routeName
                 .replace(/^\/+/, "")
                 .replace(/\/+$/, "");
@@ -61,8 +56,13 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 
-// 处理加密逻辑
-let isEncrypted = !!(entry.data.encrypted && entry.data.password);
+const isEncrypted = Boolean(entry.data.encrypted);
+if (isEncrypted && !entry.data.password) {
+    throw new Error(`Post "${entry.id}" is marked encrypted but has no password.`);
+}
+const publicDescription = isEncrypted
+    ? i18n(I18nKey.passwordProtectedDescription)
+    : entry.data.description;
 
 dayjs.extend(utc);
 const lastModified = dayjs(entry.data.updated || entry.data.published)
@@ -93,7 +93,7 @@ const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: entry.data.title,
-    description: entry.data.description || entry.data.title,
+    description: publicDescription || entry.data.title,
     keywords: entry.data.tags,
     author: {
         "@type": "Person",
@@ -111,7 +111,7 @@ const jsonLd = {
 <GridLayout
     banner={entry.data.cover}
     title={entry.data.title}
-    description={entry.data.description}
+    description={publicDescription}
     lang={entry.data.lang}
     setOGTypeArticle={true}
     postSlug={entry.id}
@@ -134,41 +134,43 @@ const jsonLd = {
             ]}
         >
             <!-- word count and reading time -->
-            <div
-                class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation-up"
-            >
-                <div class="flex flex-row items-center">
-                    <div
-                        class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
-                    >
-                        <Icon name="material-symbols:notes-rounded" />
+            {!isEncrypted && (
+                <div
+                    class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation-up"
+                >
+                    <div class="flex flex-row items-center">
+                        <div
+                            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+                        >
+                            <Icon name="material-symbols:notes-rounded" />
+                        </div>
+                        <div class="text-sm">
+                            {remarkPluginFrontmatter.words}
+                            {" " + i18n(I18nKey.wordsCount)}
+                        </div>
                     </div>
-                    <div class="text-sm">
-                        {remarkPluginFrontmatter.words}
-                        {" " + i18n(I18nKey.wordsCount)}
+                    <div class="flex flex-row items-center">
+                        <div
+                            class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
+                        >
+                            <Icon
+                                name="material-symbols:schedule-outline-rounded"
+                            />
+                        </div>
+                        <div class="text-sm">
+                            {remarkPluginFrontmatter.minutes}
+                            {
+                                " " +
+                                    i18n(
+                                        remarkPluginFrontmatter.minutes === 1
+                                            ? I18nKey.minuteCount
+                                            : I18nKey.minutesCount,
+                                    )
+                            }
+                        </div>
                     </div>
                 </div>
-                <div class="flex flex-row items-center">
-                    <div
-                        class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"
-                    >
-                        <Icon
-                            name="material-symbols:schedule-outline-rounded"
-                        />
-                    </div>
-                    <div class="text-sm">
-                        {remarkPluginFrontmatter.minutes}
-                        {
-                            " " +
-                                i18n(
-                                    remarkPluginFrontmatter.minutes === 1
-                                        ? I18nKey.minuteCount
-                                        : I18nKey.minutesCount,
-                                )
-                        }
-                    </div>
-                </div>
-            </div>
+            )}
             <!-- title -->
             <div class="relative onload-animation-up">
                 <div
