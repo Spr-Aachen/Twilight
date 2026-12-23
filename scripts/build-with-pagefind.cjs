@@ -70,16 +70,16 @@ function main() {
             process.exit(1);
         }
 
-        // Fail before indexing if a secret was serialized into client props
-        console.log('🔒 Checking for secrets leaked into client props...');
+        // Fail before indexing if a secret or protected metadata leaked into the build
+        console.log('🔒 Checking for secrets leaked into build output...');
         const leaks = findSerializedSecrets(outputDir);
         if (leaks.length > 0) {
-            console.error(`❌ Found ${leaks.length} secret(s) serialized into client props:`);
+            console.error(`❌ Found ${leaks.length} secret(s) leaked into build output:`);
             leaks.forEach((leak) => console.error(`   ${leak}`));
-            console.error('   Only whitelist-safe fields may be passed to hydrated components (see getSortedPostsList).');
+            console.error('   Keep secrets out of client props, and keep encrypted post metadata redacted.');
             process.exit(1);
         }
-        console.log('🔒 No secrets found in client props.');
+        console.log('🔒 No secrets found in build output.');
 
         // Run Pagefind
         console.log(`🔍 Running Pagefind search index generation...`);
