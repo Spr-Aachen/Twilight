@@ -6,7 +6,7 @@
 site:
     siteURL: "https://blog.zorey.zone.id/"
     title: "Zorey Zvara"
-    subtitle: "Digital Explorer"
+    subtitle: "-"
     lang: "id"
 
     translate:
@@ -134,34 +134,39 @@ analytics:
 
 navbar:
     links:
-        - "Home"
-        - "Archive"
-        - "About"
+        - 0
+        - 1
+        - 8
 
 
 # =========================================================
 # SIDEBAR
 # =========================================================
 
+
 sidebar:
     components:
         left:
             - type: "directory"
+              enable: true
               position: "sticky"
 
             - type: "categories"
+              enable: true
               position: "sticky"
               responsive:
                   collapseThreshold: 5
               depth: 3
 
             - type: "tags"
+              enable: true
               position: "sticky"
               responsive:
                   collapseThreshold: 20
 
         right:
             - type: "profile"
+              enable: true
               position: "top"
               visibility:
                   mode: "exclude"
@@ -170,6 +175,7 @@ sidebar:
                       - "^/archive"
 
             - type: "announcement"
+              enable: true
               position: "top"
               visibility:
                   mode: "exclude"
@@ -178,16 +184,18 @@ sidebar:
                       - "^/archive"
 
             - type: "toc"
+              enable: true
               position: "sticky"
               depth: 3
 
             - type: "statistics"
+              enable: true
               position: "sticky"
               visibility:
                   mode: "include"
                   paths:
                       - "^/$"
-                      - "^/archive$"
+                      - "^/archive$" 
 
 
 # =========================================================
