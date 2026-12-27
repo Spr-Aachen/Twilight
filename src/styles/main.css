@@ -806,3 +806,138 @@ select {
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
 }
+
+
+/* =========================================================
+   ZOREY ZVARA — EDITORIAL INTERFACE
+   Cards · Navbar · Sidebar
+   ========================================================= */
+
+/* Article cards */
+#swup-container .card-base {
+    border: 1px solid var(--line-color);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(37, 37, 35, 0.025);
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+#swup-container .card-base:hover {
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--line-color));
+    box-shadow: 0 8px 24px rgba(37, 37, 35, 0.055);
+}
+
+#swup-container .card-base > div > a {
+    font-family: 'Literata', serif;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+}
+
+#swup-container .card-base > div > div:nth-child(2) {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Article cover */
+#swup-container .card-base > a.group {
+    border-radius: 10px;
+}
+
+#swup-container .card-base > a.group img {
+    transition: transform 350ms ease;
+}
+
+#swup-container .card-base > a.group:hover img {
+    transform: scale(1.035);
+}
+
+/* Navbar */
+#navbar > div {
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(37, 37, 35, 0.035);
+}
+
+#navbar > div > a:first-child {
+    letter-spacing: -0.025em;
+}
+
+#navbar .nav-link-item {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+/* Sidebar widgets */
+#left-sidebar widget-layout,
+#right-sidebar widget-layout {
+    border: 1px solid var(--line-color);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(37, 37, 35, 0.02);
+}
+
+#left-sidebar widget-layout > div:first-child,
+#right-sidebar widget-layout > div:first-child {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+/* Profile widget */
+#left-sidebar #profile-left,
+#right-sidebar #profile-right {
+    border: 1px solid var(--line-color);
+    border-radius: 14px;
+}
+
+#left-sidebar #profile-left > a,
+#right-sidebar #profile-right > a {
+    border-radius: 10px;
+}
+
+#left-sidebar #profile-left .font-bold.text-xl,
+#right-sidebar #profile-right .font-bold.text-xl {
+    font-family: 'Literata', serif;
+    font-size: 1.3rem;
+    letter-spacing: -0.035em;
+}
+
+/* Sidebar buttons and tags */
+#left-sidebar widget-layout button,
+#right-sidebar widget-layout button {
+    font-family: 'Manrope', sans-serif;
+}
+
+#left-sidebar widget-layout a,
+#right-sidebar widget-layout a {
+    text-underline-offset: 3px;
+}
+
+/* Dark theme shadow adjustment */
+:root.dark #swup-container .card-base,
+:root.dark #navbar > div,
+:root.dark #left-sidebar widget-layout,
+:root.dark #right-sidebar widget-layout {
+    box-shadow: none;
+}
+
+/* Mobile refinements */
+@media (max-width: 767px) {
+    #swup-container .card-base {
+        border-radius: 12px;
+    }
+
+    #swup-container .card-base > div > a {
+        font-size: 1.2rem;
+    }
+
+    #navbar > div {
+        border-radius: 10px;
+    }
+}
+
