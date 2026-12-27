@@ -107,6 +107,8 @@ site:
             interval: 1.5
 
     favicon:
+    - src: /favicon/og-icon.png
+      sizes: 96x96
     - src: /favicon/icon-light.ico
       theme: light
       sizes: 96x96
