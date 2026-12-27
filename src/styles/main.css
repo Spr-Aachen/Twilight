@@ -941,3 +941,14 @@ select {
     }
 }
 
+/* Navbar main container correction */
+#navbar > div:nth-child(2) {
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(37, 37, 35, 0.035);
+}
+
+:root.dark #navbar > div:nth-child(2) {
+    box-shadow: none;
+}
+
