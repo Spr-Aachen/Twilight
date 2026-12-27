@@ -1,0 +1,24 @@
+{
+  "title": "Tes",
+  "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTCV9SeViXiVTv-RiJfmMvQSQ15H0uWnDCah4t0SSQb0YlRwA7JxFEZNQ&s=10",
+  "date": "2026-12-27T22:59:00.000+07:00",
+  "location": "Indonesia",
+  "tags": [
+    "Asrama"
+  ],
+  "layout": "grid",
+  "columns": 3,
+  "photos": [
+    {
+      "tags": [
+        "Asrama"
+      ],
+      "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTCV9SeViXiVTv-RiJfmMvQSQ15H0uWnDCah4t0SSQb0YlRwA7JxFEZNQ&s=10",
+      "alt": "Alfurqon ",
+      "title": "Alfurqon",
+      "description": "Alfurqon",
+      "date": "2026-12-27T23:00:00.000+07:00"
+    }
+  ],
+  "visible": true
+}
