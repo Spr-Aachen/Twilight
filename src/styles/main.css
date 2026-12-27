@@ -701,3 +701,108 @@
 :root:not(.dark) .custom-md spoiler {
     --_spoiler-mask: color-mix(in oklch, var(--primary) 55%, white 45%);
 }
+
+/* =========================================================
+   ZOREY ZVARA — EDITORIAL TYPOGRAPHY
+   Warm Paper / Literary Reading Experience
+   ========================================================= */
+
+/* Base typography */
+@layer base {
+    html {
+        font-family: 'Manrope', sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: 'Manrope', sans-serif;
+        letter-spacing: -0.012em;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Literata', serif;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.2;
+    }
+
+    code,
+    pre,
+    kbd,
+    samp {
+        font-family: 'Fira Code', monospace;
+    }
+}
+
+/* Article reading experience */
+.custom-md {
+    font-family: 'Literata', serif;
+    font-size: 1.075rem;
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+
+.custom-md p {
+    margin-block: 1.35em;
+}
+
+.custom-md h1,
+.custom-md h2,
+.custom-md h3,
+.custom-md h4 {
+    font-family: 'Literata', serif;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+}
+
+.custom-md h2 {
+    margin-top: 2.2em;
+    margin-bottom: 0.8em;
+}
+
+.custom-md h3 {
+    margin-top: 1.8em;
+    margin-bottom: 0.65em;
+}
+
+.custom-md blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 1.2rem;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.custom-md figcaption,
+.custom-md .caption {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
+    color: var(--content-meta);
+}
+
+/* Editorial details */
+::selection {
+    background: var(--selection-bg);
+    color: var(--deep-text);
+}
+
+/* Keep interface elements clean and readable */
+button,
+input,
+textarea,
+select {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Refined links */
+.custom-md a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
