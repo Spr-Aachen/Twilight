@@ -6,7 +6,7 @@
 site:
     siteURL: "https://blog.zorey.zone.id/"
     title: "Zorey Zvara"
-    subtitle: "-"
+    subtitle: ""
     lang: "id"
 
     translate:
