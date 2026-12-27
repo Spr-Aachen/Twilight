@@ -61,7 +61,7 @@ export default defineConfig({
         decapCmsOauth({
             configPath: "./.decap.yml", // Path to the Decap CMS configuration file
             decapCMSVersion: "3.9.0",
-            enable: false, // Set to true to use oauth (Requires .env configuration)
+            enable: true, // Set to true to use oauth (Requires .env configuration, 10:37pm 27-12-26 ok) 
         }),
         swup({
             theme: false,
