@@ -109,8 +109,10 @@ site:
     favicon:
     - src: /favicon/icon-light.ico
       theme: light
+      sizes: 96x96
     - src: /favicon/icon-dark.ico
       theme: dark
+      sizes: 96x96
 
     generateOgImages: true
 # =========================================================
