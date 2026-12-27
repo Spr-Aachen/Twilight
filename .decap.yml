@@ -1,15 +1,13 @@
 # 后台系统配置
 backend:
     name: github
-    repo: Spr-Aachen/Twilight # 请替换为您的 GitHub 仓库
-    branch: main # 请替换为您的分支名称
-    site_domain: twilight.spr-aachen.com # 请替换为您的域名
-    base_url: https://twilight.spr-aachen.com  # 请替换为您的 URL
-    auth_endpoint: oauth # OAuth 路由由集成提供
+    repo: zroei/Twilight
+    branch: main
+    site_domain: blog.zorey.zone.id
+    base_url: https://blog.zorey.zone.id
+    auth_endpoint: oauth
 
-
-# 设置后台系统语言 (zh_Hans 简体中文 | en 英文 | ...)
-locale: en
+locale: id
 
 
 # 媒体目录配置
