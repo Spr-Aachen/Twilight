@@ -107,10 +107,12 @@ site:
             interval: 1.5
 
     favicon:
-    - /favicon.svg
+    - src: /favicon/icon-light.ico
+      theme: light
+    - src: /favicon/icon-dark.ico
+      theme: dark
 
     generateOgImages: true
-
 # =========================================================
 # ANALYTICS
 # =========================================================
