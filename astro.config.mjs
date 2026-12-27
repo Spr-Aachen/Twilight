@@ -59,9 +59,11 @@ export default defineConfig({
     adapter: adapter,
     integrations: [
         decapCmsOauth({
-            configPath: "./.decap.yml", // Path to the Decap CMS configuration file
+            configPath: "./.decap.yml",
             decapCMSVersion: "3.9.0",
-            enable: true, // Set to true to use oauth (Requires .env configuration, 10:37pm 27-12-26 ok) 
+            enable: true, // Set to true to use oauth (Requires .env configuration, 10:37pm 27-12-26 ok)
+            oauthLoginRoute: "/oauth/",
+            oauthCallbackRoute: "/oauth/callback/",
         }),
         swup({
             theme: false,
