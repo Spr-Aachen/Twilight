@@ -12,12 +12,12 @@ black(a)
     rgba(0, 0, 0, a)
 
 /* Rainbow selection gradients */
-rainbow-light = linear-gradient(to right, #E85D2A, #E98B54, #D9A65B, #A7A56C, #719A82, #7296A8, #8D83A6)
-rainbow-dark = linear-gradient(to right, #F0784E, #EAA36D, #D8B56F, #A8B78A, #83B3A0, #86AFC2, #A99AC7)
+rainbow-light = linear-gradient(to right, #80602A, #B58A35, #E0BB52, #C6B16C, #8B9B78, #789A9C)
+rainbow-dark = linear-gradient(to right, #B89560, #D4AC50, #F0D17A, #D4C28A, #A5B995, #9BC0BD)
 
 /* Global radius */
 :root
-    --radius-large 1rem
+    --radius-large 0.65rem
 
 /* Light and dark theme variable helper */
 define(vars)
@@ -35,73 +35,73 @@ define(vars)
    ========================================================= */
 
 define({
-    /* Brand */
-    --primary: #E85D2A #F0784E
+    /* Brand — Golden Yellow */
+    --primary: #D5A928 #E6C46B
 
     /* Main surfaces */
-    --page-bg: #F5F4ED #191916
-    --card-bg: #ECEAE2 #24231F
-    --card-bg-transparent: rgba(236, 234, 226, 0.88) rgba(36, 35, 31, 0.88)
+    --page-bg: #F7F3E8 #1D1B17
+    --card-bg: #EEE7D7 #29251E
+    --card-bg-transparent: rgba(238, 231, 215, 0.88) rgba(41, 37, 30, 0.88)
 
     /* Buttons */
-    --btn-content: #B94320 #F5A080
+    --btn-content: #765523 #E8CA7D
 
-    --btn-regular-bg: #ECEAE2 #302E29
-    --btn-regular-bg-hover: #E3E0D6 #3B3831
-    --btn-regular-bg-active: #D9D5C9 #454139
+    --btn-regular-bg: #EEE7D7 #332E24
+    --btn-regular-bg-hover: #E7DEC9 #40392C
+    --btn-regular-bg-active: #DDD1B8 #4A4131
 
-    --btn-plain-bg-hover: #EAE7DD #302E29
-    --btn-plain-bg-active: #F0EEE6 #292722
+    --btn-plain-bg-hover: #EDE5D4 #332E24
+    --btn-plain-bg-active: #F3EDDF #29251E
 
-    --btn-card-bg-hover: #F0EEE6 #302E29
-    --btn-card-bg-active: #E3E0D6 #39362F
+    --btn-card-bg-hover: #F3EDDF #332E24
+    --btn-card-bg-active: #E7DEC9 #40392C
 
     --enter-btn-bg: var(--btn-regular-bg)
     --enter-btn-bg-hover: var(--btn-regular-bg-hover)
     --enter-btn-bg-active: var(--btn-regular-bg-active)
 
     /* Typography */
-    --deep-text: #252523 #F0EEE6
-    --title-active: #C94C24 #F0784E
+    --deep-text: #382F24 #F1E9D8
+    --title-active: #A77D22 #E6C46B
 
-    --content-meta: #77746C #AAA69B
-    --meta-divider: rgba(37, 37, 35, 0.24) rgba(245, 244, 237, 0.22)
+    --content-meta: #827765 #B2A68F
+    --meta-divider: rgba(56, 47, 36, 0.24) rgba(241, 233, 216, 0.22)
 
     /* Borders and dividers */
-    --line-divider: rgba(37, 37, 35, 0.10) rgba(245, 244, 237, 0.10)
-    --line-color: #DDDAD1 #39372F
+    --line-divider: rgba(56, 47, 36, 0.10) rgba(241, 233, 216, 0.10)
+    --line-color: #DED5C3 #40392E
 
     /* Inline code */
-    --inline-code-bg: #E8E3D8 #343129
-    --inline-code-color: #B94320 #F5A080
+    --inline-code-bg: #E9E0CD #383126
+    --inline-code-color: #80602A #E8CA7D
 
     /* Selection */
-    --selection-bg: #F2C7B3 #653A2B
-    --codeblock-selection: #E8B69D #704331
+    --selection-bg: #F1DFA6 #594824
+    --codeblock-selection: #E6CD82 #715B30
 
     /* Code blocks */
-    --codeblock-bg: #EAE8E0 #201F1B
-    --codeblock-topbar-bg: #E1DED4 #292721
+    --codeblock-bg: #EEE9DD #211F1A
+    --codeblock-topbar-bg: #E5DECE #302B22
 
     /* License */
-    --license-block-bg: #F0EEE8 #201F1B
+    --license-block-bg: #F0EBDD #211F1A
 
     /* Links */
-    --link-underline: #F0D4C5 #57382B
-    --link-hover: #F2E6DC #383027
-    --link-active: #EBD4C5 #49372D
+    --link-underline: #DCC68D #68552F
+    --link-hover: #F0E5C8 #3C3427
+    --link-active: #E8D8AC #51432D
 
     /* Floating panels */
-    --float-panel-bg: #F8F7F1 #24231F
+    --float-panel-bg: #FBF8EF #29251E
 
     /* Scrollbar */
-    --scrollbar-bg-light: rgba(37, 37, 35, 0.30)
-    --scrollbar-bg-hover-light: rgba(37, 37, 35, 0.45)
-    --scrollbar-bg-active-light: rgba(37, 37, 35, 0.60)
+    --scrollbar-bg-light: rgba(56, 47, 36, 0.30)
+    --scrollbar-bg-hover-light: rgba(56, 47, 36, 0.45)
+    --scrollbar-bg-active-light: rgba(56, 47, 36, 0.60)
 
-    --scrollbar-bg-dark: rgba(245, 244, 237, 0.25)
-    --scrollbar-bg-hover-dark: rgba(245, 244, 237, 0.40)
-    --scrollbar-bg-active-dark: rgba(245, 244, 237, 0.55)
+    --scrollbar-bg-dark: rgba(241, 233, 216, 0.25)
+    --scrollbar-bg-hover-dark: rgba(241, 233, 216, 0.40)
+    --scrollbar-bg-active-dark: rgba(241, 233, 216, 0.55)
 
     --scrollbar-bg: var(--scrollbar-bg-light) var(--scrollbar-bg-dark)
     --scrollbar-bg-hover: var(--scrollbar-bg-hover-light) var(--scrollbar-bg-hover-dark)
@@ -115,16 +115,16 @@ define({
     --display-dark-icon: 0 1
 
     /* Admonitions */
-    --admonitions-color-tip: #719A82 #83B3A0
-    --admonitions-color-note: #7296A8 #86AFC2
-    --admonitions-color-important: #8D83A6 #A99AC7
-    --admonitions-color-warning: #D9A65B #EAA36D
-    --admonitions-color-caution: #C94C24 #F0784E
+    --admonitions-color-tip: #78947A #9AB89A
+    --admonitions-color-note: #789A9C #9BC0BD
+    --admonitions-color-important: #9A88A7 #B9A7C6
+    --admonitions-color-warning: #D5A928 #E6C46B
+    --admonitions-color-caution: #B87545 #D99A69
 
     /* Table of contents */
-    --toc-badge-bg: #F0DCCF #302E29
-    --toc-btn-hover: #EAE7DD #302E29
-    --toc-btn-active: #E3E0D6 #39362F
+    --toc-badge-bg: #F0E4C4 #393124
+    --toc-btn-hover: #EDE5D4 #332E24
+    --toc-btn-active: #E7DEC9 #40392C
     --toc-width: calc((100vw - var(--page-width)) / 2 - 1rem)
-    --toc-item-active: #C94C24 #F0784E
+    --toc-item-active: #A77D22 #E6C46B
 })
