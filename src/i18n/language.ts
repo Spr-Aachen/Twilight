@@ -177,8 +177,8 @@ export const localTranslations: Partial<Record<SupportedLanguage, Translation>> 
     zh_hant,
     zh_hans,
     ja,
+    id,
 };
-
 /**
  * 是否有对应的本地翻译模块 languages/<key>.ts
  * 自动从 localTranslations 检测，无需手动维护
