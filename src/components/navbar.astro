@@ -10,7 +10,6 @@ import NavLinks from "@components/navbar/navLinks.astro";
 import NavMenu from "@components/navbar/navMenu.svelte";
 import Search from "@components/navbar/search.svelte";
 import Translator from "@components/navbar/translator.svelte";
-import DisplaySettings from "@components/navbar/displaySettings.svelte";
 import LightDarkSwitch from "@components/navbar/lightDarkSwitch.svelte";
 import WallpaperSwitch from "@components/navbar/wallpaperSwitch.svelte";
 
@@ -49,7 +48,6 @@ let links: NavbarLink[] = navbarConfig.links.map(
         <div class="flex items-center navbar-buttons" id="navbar-buttons">
             <Search client:idle></Search>
             <Translator client:idle></Translator>
-            <DisplaySettings client:idle></DisplaySettings>
             <LightDarkSwitch client:idle></LightDarkSwitch>
             <WallpaperSwitch client:idle></WallpaperSwitch>
             <NavMenu client:idle links={links}></NavMenu>
