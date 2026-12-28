@@ -124,7 +124,19 @@ export function detectBrowserLanguage(fallbackLang: SupportedLanguage = "en"): S
 export function getSiteLanguage(configLang?: string): string {
     // 优先从缓存读取
     const storedLang = getStoredLanguage();
-    if (storedLang) return storedLang;
+    if (storedLang) {
+        // 先尝试作为配置语言代码解析
+        const resolved = resolveSupportedLang(storedLang);
+        if (resolved) {
+            return langToTranslateMap[resolved] || "chinese_simplified";
+        }
+        // 如果存储的是翻译服务代码（如 "indonesian"），尝试反向映射
+        const configLangFromTranslate = translateToLangMap[storedLang];
+        if (configLangFromTranslate) {
+            return langToTranslateMap[configLangFromTranslate] || "chinese_simplified";
+        }
+        return storedLang;
+    }
     // 其次使用传入的配置语言或从 carrier 获取的默认语言
     const defaultLang = configLang || getDefaultLanguage();
     const resolved = resolveSupportedLang(defaultLang);
@@ -229,5 +241,9 @@ export function toggleLanguage(langCode: string): void {
     if (!translate) return;
     // 切换语言
     translate.changeLanguage(langCode);
-    setStoredLanguage(langCode);
+    // 存储配置文件的语言代码（如 "id"），而不是翻译服务代码（如 "indonesian"）
+    // 这样 resolveSupportedLang 才能正确解析
+    const langInfo = getSupportedTranslateLanguages().find((l) => l.code === langCode);
+    const configLang = langInfo?.langCode || langCode;
+    setStoredLanguage(configLang);
 }
