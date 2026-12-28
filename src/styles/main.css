@@ -744,13 +744,13 @@
 /* Article reading experience */
 .custom-md {
     font-family: 'Literata', serif;
-    font-size: 1.125rem;
-    line-height: 1.85;
+    font-size: 1.075rem;
+    line-height: 1.9;
     letter-spacing: 0;
 }
 
 .custom-md p {
-    margin-block: 1.4em;
+    margin-block: 1.35em;
 }
 
 .custom-md h1,
@@ -763,28 +763,27 @@
 }
 
 .custom-md h2 {
-    margin-top: 2em;
-    margin-bottom: 0.7em;
+    margin-top: 2.2em;
+    margin-bottom: 0.8em;
 }
 
 .custom-md h3 {
-    margin-top: 1.7em;
-    margin-bottom: 0.6em;
+    margin-top: 1.8em;
+    margin-bottom: 0.65em;
 }
 
 .custom-md blockquote {
     border-left: 3px solid var(--primary);
-    padding-left: 1.5rem;
+    padding-left: 1.2rem;
     font-style: italic;
-    opacity: 0.9;
-    font-size: 1.125rem;
+    opacity: 0.85;
 }
 
 .custom-md figcaption,
 .custom-md .caption {
     font-family: 'Manrope', sans-serif;
-    font-size: 0.875rem;
-    letter-spacing: 0.015em;
+    font-size: 0.82rem;
+    letter-spacing: 0.01em;
     color: var(--content-meta);
 }
 
