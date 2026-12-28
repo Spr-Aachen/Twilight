@@ -8,6 +8,7 @@ import { en } from "./languages/en";
 import { zh_hant } from "./languages/zh_hant";
 import { zh_hans } from "./languages/zh_hans";
 import { ja } from "./languages/ja";
+import { id } from "./languages/id";
 
 export type Translation = {
     [K in I18nKey]: string;
@@ -132,6 +133,7 @@ export const LANGUAGE_REGION_MAP: Record<string, SupportedLanguage> = {
     zh_mo: "zh_hant",
     zh_tw: "zh_hant",
     ja_jp: "ja",
+    id_id: "id", 
 };
 
 /** 支持的语言代码列表 */
