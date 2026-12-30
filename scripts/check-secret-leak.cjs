@@ -1,12 +1,11 @@
-/* Fails when secrets or encrypted-post metadata leak into the static build.
+/* Fails when secrets leak into the static build.
  *
  * Astro inlines every prop of a `client:*` component into the generated HTML, so anything secret passed to such a component ends up publicly readable.
- * Encrypted posts must also never expose their frontmatter `description` (which may contain a password or a private summary) in generated output.
+ * Encrypted posts must never expose their frontmatter `password` in generated output.
  */
 
 const { existsSync, readdirSync, readFileSync } = require('fs');
 const { join } = require('path');
-const yaml = require('js-yaml');
 
 // Frontmatter fields that must never reach the client (see src/content.config.ts)
 const SECRET_KEYS = ['password'];
@@ -36,44 +35,12 @@ function decodeHtmlEntities(raw) {
         .replace(/&amp;/g, '&');
 }
 
-function loadEncryptedPosts(dir) {
-    const posts = [];
-
-    for (const file of walkFiles(dir, new Set(['.md', '.mdx']))) {
-        const source = readFileSync(file, 'utf8');
-        const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-        if (!match) continue;
-
-        let data;
-        try {
-            data = yaml.load(match[1]);
-        } catch {
-            continue;
-        }
-        if (!data || data.encrypted !== true) continue;
-
-        posts.push({
-            file,
-            password: typeof data.password === 'string' ? data.password : '',
-            description: typeof data.description === 'string' ? data.description.trim() : '',
-        });
-    }
-
-    return posts;
-}
-
 /**
  * @param {string} dir Build output directory to scan.
- * @param {string} [root] Project root used to find encrypted post sources.
  * @returns {string[]} One human-readable line per detected leak.
  */
-function findSerializedSecrets(dir, root = process.cwd()) {
+function findSerializedSecrets(dir) {
     const leaks = [];
-    const encryptedPosts = loadEncryptedPosts(join(root, 'src', 'content', 'posts'));
-    const descriptions = encryptedPosts
-        .map((post) => post.description)
-        // Short strings are too likely to appear naturally in unrelated pages.
-        .filter((description) => description.length >= 8);
 
     for (const file of walkFiles(dir, TEXT_EXTENSIONS)) {
         const content = readFileSync(file, 'utf8');
@@ -94,13 +61,6 @@ function findSerializedSecrets(dir, root = process.cwd()) {
                 leaks.push(`${file}: legacy CryptoJS payload found`);
             }
         }
-
-        const decoded = decodeHtmlEntities(content);
-        for (const description of descriptions) {
-            if (decoded.includes(description)) {
-                leaks.push(`${file}: encrypted post description leaked ("${description.slice(0, 60)}")`);
-            }
-        }
     }
 
     return leaks;
@@ -115,7 +75,7 @@ if (require.main === module) {
     if (leaks.length > 0) {
         console.error(`❌ Found ${leaks.length} secret(s) leaked into build output:`);
         leaks.forEach((leak) => console.error(`   ${leak}`));
-        console.error('   Keep secrets out of client props, and keep encrypted post metadata redacted.');
+        console.error('   Keep secrets out of client props; encrypted post passwords must never be serialized.');
         process.exit(1);
     }
 

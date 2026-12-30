@@ -60,9 +60,9 @@ const isEncrypted = Boolean(entry.data.encrypted);
 if (isEncrypted && !entry.data.password) {
     throw new Error(`Post "${entry.id}" is marked encrypted but has no password.`);
 }
-const publicDescription = isEncrypted
-    ? i18n(I18nKey.passwordProtectedDescription)
-    : entry.data.description;
+const publicDescription =
+    entry.data.description ||
+    (isEncrypted ? i18n(I18nKey.passwordProtectedDescription) : "");
 
 dayjs.extend(utc);
 const lastModified = dayjs(entry.data.updated || entry.data.published)
@@ -220,6 +220,7 @@ const jsonLd = {
             <PasswordProtection
                 isEncrypted={isEncrypted}
                 password={entry.data.password}
+                description={publicDescription}
             >
                 <Markdown class="mb-6 markdown-content onload-animation-up">
                     <Content />

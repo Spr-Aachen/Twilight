@@ -71,9 +71,9 @@ const defaultCoverGradient = "linear-gradient(135deg, color-mix(in oklch, oklch(
         <!-- metadata -->
         <PostMetadata published={published!} updated={updated} tags={tags} category={category || undefined} hideTagsForMobile={true} hideUpdateDate={true} postUrl={url} className="mb-4"></PostMetadata>
         <!-- description -->
-        <div class:list={["transition text-75 mb-3.5 pr-4", {"line-clamp-2 @min-[768px]:line-clamp-1": isEncrypted || !description}]}>
+        <div class:list={["transition text-75 mb-3.5 pr-4", {"line-clamp-2 @min-[768px]:line-clamp-1": !description}]}>
             { isEncrypted
-                ? i18n(I18nKey.passwordProtectedDescription)
+                ? (description || i18n(I18nKey.passwordProtectedDescription))
                 : (description || remarkPluginFrontmatter.excerpt)
             }
         </div>

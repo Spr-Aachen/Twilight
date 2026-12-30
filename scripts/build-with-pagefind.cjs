@@ -70,13 +70,13 @@ function main() {
             process.exit(1);
         }
 
-        // Fail before indexing if a secret or protected metadata leaked into the build
+        // Fail before indexing if a secret leaked into the build
         console.log('🔒 Checking for secrets leaked into build output...');
         const leaks = findSerializedSecrets(outputDir);
         if (leaks.length > 0) {
             console.error(`❌ Found ${leaks.length} secret(s) leaked into build output:`);
             leaks.forEach((leak) => console.error(`   ${leak}`));
-            console.error('   Keep secrets out of client props, and keep encrypted post metadata redacted.');
+            console.error('   Keep secrets out of client props; encrypted post passwords must never be serialized.');
             process.exit(1);
         }
         console.log('🔒 No secrets found in build output.');
